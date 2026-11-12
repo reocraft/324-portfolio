@@ -1,0 +1,4 @@
+baseURL = 'https://reocraft.github.io/324-portfolio/'
+locale = 'en-us'
+title = 'My New Hugo Project'
+theme = 'ananke'
