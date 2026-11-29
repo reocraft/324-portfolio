@@ -12,6 +12,7 @@ weight = 2
 
 - **Medium-scale abstraction:** Choose a part of the project that you (co-)wrote that employs medium-scale abstraction.
   - What functionality does your code sample abstract away?
+  
   - How does it mechanical achieve abstraction?
   - What purpose does this abstraction serve in your larger program?
 - **Medium-scale architecture:** Choose one of the components of your project that you (co-)designed according to its architecture, e.g., front-end versus back-end.
