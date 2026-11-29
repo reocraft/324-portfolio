@@ -35,14 +35,14 @@ weight = 2
   This then adds more spice in the loot that the player can pick up in each run, so that each run feels unique and special, and so that it doesn't feel like the player is playing the exact same game every single time.
   - How does your solution solve these issues?
   We randomly pick an item out of a pool that an item could be dropped, and so that we get a different item by chance each time, so that the player will have different strengths and weaknesses. This will then require the player to come up with different strategies on beating the game each time, since their playstyle will need to cater to the strengths that the player has obtained. We are also planning on having different "classes" that the player can take, and this can also affect the loot that is dropped.
-~~
+
 - **Security:** Run a threat model analysis on your project.
   - What is the "surface area" of your project, i.e., what are the potential points of interaction that users have with the system?
   - What are the possible threats against your project? State these threats in terms of actors/actions/attacks/assets/objectives?
   - Triage each threat, describing how you will handle the threat in your project (if any).
-~~
 
-~~
+
+
 **Ideas for what to write**
 - *Abstractions*
   - Isolation of functions using nodes
@@ -53,4 +53,3 @@ weight = 2
   - Backend
   - Connecting Godot frontend with ExpressJS and SQLite DB
   - this isn't the primary part of the game, but allows us to store things like global leaderboards
-~~
