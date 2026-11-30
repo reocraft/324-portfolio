@@ -12,11 +12,16 @@ weight = 3
 
 - **Testing strategies:** Identify a component of your project that you were responsible for testing.
   - According to code coverage tools, what aspects of this component are covered with tests?
+  The part of our code that have testing are where there are interactions between one entity and another, such as our attacks or the loot generator. I focused on the loot generator so that will be what I will be mostly talking about. The loot generator has extensive testing, since it is one of the more complex mechanisms in our game that can lead to unpredictable behavior.
   - What kinds of tests are they?
+  They are what we call GUT testing, which is just a fancy name for unit testing in Godot. In Godot, there are much less tools for advanced testing compared to web frameworks, so most of our testing will be done via GUT testing. These GUT tests aim to rn the behavior of the loot generator under many handpicked scenarios and see whether they behave the way they are supposed to, such as only item B dropping when the pool has a 0% of A and 100% of B to drop.
   - For code that is not covered by tests, why did you not cover them?
+  A core part of the game mechanics that we spent implementing are things where the behavior can easily be observed with the human eye, and test playing them serves as the best way to test those, rather than making unit tests since the things that can be checked in a unit test can be checked by playing the game much more quickly. Also, since we spent a good chunk of our time making the core components tha make our game work at its barebones, it is quite hard to just isolate one thing (node and/or script), since the full scene with many nodes and scripts are often involved. Also, since there are much less tools that allow for end-to-end coverage, I believe we don't nearly have as much testing coverage in our game.
 - **Testing infrastructure:** Identify relevant components from your development infrastructure (IDE, build, etc.) that you use to test your project.
   - How have you automated your tests so that they both take "1-click" to run and run automatically as part of build validation.
+  Once GUT testing is set up properly, we are able to press one button that runs all of the tests that are in that script, and see which tests passed or failed. Once again, here we have much less tools compared to web development that allows us to do end-to-end testing across our entire application, but this is the best we can work with for now.
   - Describe a specific occurrence in which your testing infrastructure saved you and/or your team work?
+  I don't know if it necessarily saved me in the short run, but running the GUT test found that my loot generator had a bug when running in a certain setting. Currently, I have two settings, where an item that we own can be dropped or it cannot be dropped. I have it set so that the item that the player already owns cannot be dropped, so it was working just fine. However, when I ran tests for when the item that the player owns can be dropped, it caused errors. So, if I ever needed to implement the other setting down the line, I would have faced hiccups that were prevented thanks to the GUT tests.
 
 ### Advanced Competencies
 
