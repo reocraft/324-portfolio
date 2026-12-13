@@ -12,29 +12,38 @@ weight = 2
 
 - **Medium-scale abstraction:** Choose a part of the project that you (co-)wrote that employs medium-scale abstraction.
   - What functionality does your code sample abstract away?
-  The functionality that I made is that I made generic attacks. This allows us to make a lot of new attacks very easily without touching any lines of code, thereby making it really easy and fast to create a large number of attacks in the game for the player, as well as for the enemy.
+
+    The functionality that I made is that I made generic attacks. This allows us to make a lot of new attacks very easily without touching any lines of code, thereby making it really easy and fast to create a large number of attacks in the game for the player, as well as for the enemy.
   - How does it mechanical achieve abstraction?
-  The abstraction was achieved by creating a "resource" which sort of serves as a template for other attacks. By using these "resources", we are able to create .tscn files, and inside of Godot, we are easilyng it very easy to create a large amount of new attacks, and we can make sure that the way each attack functions internally is consistent across all attacks, making the game more maintainable. able to set parameters for the attack such as the damage, action cost, etc. that affects the status of the attack. This allows us to create new attacks easily without writing any lines of code, resulting in the abstraction.
+
+    The abstraction was achieved by creating a "resource" which sort of serves as a template for other attacks. By using these "resources", we are able to create .tscn files, and inside of Godot, we are easilyng it very easy to create a large amount of new attacks, and we can make sure that the way each attack functions internally is consistent across all attacks, making the game more maintainable. able to set parameters for the attack such as the damage, action cost, etc. that affects the status of the attack. This allows us to create new attacks easily without writing any lines of code, resulting in the abstraction.
   - What purpose does this abstraction serve in your larger program?
-  Each enemy and the player needs its unique set of attacks, and if we had to manually write code to create an attack for all of them, that would be very time consuming and can potentially cause many bugs which are going to be hard to track down. Thus, since all attacks serve the basic purpose of doing damage to another entity, it would make a lot of sense to make a template for it so that we can easily create many attacks for these players and enemies.
+
+    Each enemy and the player needs its unique set of attacks, and if we had to manually write code to create an attack for all of them, that would be very time consuming and can potentially cause many bugs which are going to be hard to track down. Thus, since all attacks serve the basic purpose of doing damage to another entity, it would make a lot of sense to make a template for it so that we can easily create many attacks for these players and enemies.
 
 - **Medium-scale architecture:** Choose one of the components of your project that you (co-)designed according to its architecture, e.g., front-end versus back-end.
   - What architectural pattern does your program employ?
-  Our program employs a mostly front-end focused application, given that it is a single-player video game, but with a tertiary back-end to complement it, with our main use of the backend being to show a leaderboard of a certain metric that the users can compare with other users. The front-end is where we actually have our game client being ran, where all of the code here is made and programmed inside of Godot.
+
+    Our program employs a mostly front-end focused application, given that it is a single-player video game, but with a tertiary back-end to complement it, with our main use of the backend being to show a leaderboard of a certain metric that the users can compare with other users. The front-end is where we actually have our game client being ran, where all of the code here is made and programmed inside of Godot.
   - What components result from this pattern in your program?
-  Everything is basically contained inside of Godot, and the components that we have are a lot of nodes which are comparable to classes in OOP languages or other game engines. Each scene is a node, each character class is a node, the characterBody2D inside of the charcter is a sub-node inside of the node, etc.
+
+    Everything is basically contained inside of Godot, and the components that we have are a lot of nodes which are comparable to classes in OOP languages or other game engines. Each scene is a node, each character class is a node, the characterBody2D inside of the charcter is a sub-node inside of the node, etc.
   - What technologies and/or libraries make-up each of the components?
-  The front-end uses Godot and its nodes, which can have scripts attached onto them, and these scripts use the gdscript language, which have a python like syntax. The back-end is quite standard, using nodejs with express. The back-end will be connected to a database like supabase so that any user will be able to fetch and see the leaderboard in a given time.
+
+    The front-end uses Godot and its nodes, which can have scripts attached onto them, and these scripts use the gdscript language, which have a python like syntax. The back-end is quite standard, using nodejs with express. The back-end will be connected to a database like supabase so that any user will be able to fetch and see the leaderboard in a given time.
 
 ### Advanced Competencies
 
 - **Domain-specific architecture:** Identify a portion of your codebase that you worked on that exemplifies domain-specific architecture.
   - What aspects of your software architecture arise because of the domain your program operates in or the technology it employs?
-  I created a random loot generator inside of our game. Our application is a rogue-like game, and a core part of a rogue-like is collecting loot so that the player can get upgrades and become stronger so that it can face stronger opposition that comes their way. The randomness allows for the game to not feel one-dimensional, by having the same upgrades appear every single time, which can allow players to come up with very specific strategies to beat the game optimally, which can be a bit uninteresting.
+
+    I created a random loot generator inside of our game. Our application is a rogue-like game, and a core part of a rogue-like is collecting loot so that the player can get upgrades and become stronger so that it can face stronger opposition that comes their way. The randomness allows for the game to not feel one-dimensional, by having the same upgrades appear every single time, which can allow players to come up with very specific strategies to beat the game optimally, which can be a bit uninteresting.
   - What domain-specific/technology-specific problem does your architectural choices solve?
-  This then adds more spice in the loot that the player can pick up in each run, so that each run feels unique and special, and so that it doesn't feel like the player is playing the exact same game every single time.
+
+    This then adds more spice in the loot that the player can pick up in each run, so that each run feels unique and special, and so that it doesn't feel like the player is playing the exact same game every single time.
   - How does your solution solve these issues?
-  We randomly pick an item out of a pool that an item could be dropped, and so that we get a different item by chance each time, so that the player will have different strengths and weaknesses. This will then require the player to come up with different strategies on beating the game each time, since their playstyle will need to cater to the strengths that the player has obtained. We are also planning on having different "classes" that the player can take, and this can also affect the loot that is dropped.
+
+    We randomly pick an item out of a pool that an item could be dropped, and so that we get a different item by chance each time, so that the player will have different strengths and weaknesses. This will then require the player to come up with different strategies on beating the game each time, since their playstyle will need to cater to the strengths that the player has obtained. We are also planning on having different "classes" that the player can take, and this can also affect the loot that is dropped.
 
 - **Security:** Run a threat model analysis on your project.
   - What is the "surface area" of your project, i.e., what are the potential points of interaction that users have with the system?
