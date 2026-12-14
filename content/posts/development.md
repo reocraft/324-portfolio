@@ -23,7 +23,9 @@ weight = 2
     ![The Attack resource script: class_name Attack extends Resource, with exported fields for display_name, damage, action_cost, pattern, min_range, max_range, and afterfx](attack_code.png)
   - What purpose does this abstraction serve in your larger program?
 
-    Each enemy and the player needs its unique set of attacks, and if we had to manually write code to create an attack for all of them, that would be very time consuming and can potentially cause many bugs which are going to be hard to track down. Thus, since all attacks serve the basic purpose of doing damage to another entity, it would make a lot of sense to make a template for it so that we can easily create many attacks for these players and enemies.
+    Each enemy and the player needs its unique set of attacks, and if we had to manually write code to create an attack for all of them, that would be very time consuming and can potentially cause many bugs which are going to be hard to track down. Thus, since all attacks serve the basic purpose of doing damage to another entity, it would make a lot of sense to make a template for it so that we can easily create many attacks for these players and enemies. For example, we have our hog_kick attack, which we made by creating a hog_kick.tres file, using our attack resource. Once that was done, all we have to do is fill in some fields through the Godot interface, such as the Attack name, damage, action cost, and the range of the attack. We may also optionally add sprites for the effect of the attack, which we have done in this specific case, with the red splatter looking sprite (which according to Ella isn't blood apparently?).
+
+    ![The hog_kick.tres attack in Godot's Inspector: Display Name "Hog Kick", Damage 5, Action Cost 1, Min and Max Range 0, Description "Hog kick!!!", and a red splatter attack icon](hog_kick.png)
 
 - **Medium-scale architecture:** Choose one of the components of your project that you (co-)designed according to its architecture, e.g., front-end versus back-end.
   - What architectural pattern does your program employ?
