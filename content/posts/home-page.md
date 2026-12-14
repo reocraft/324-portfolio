@@ -25,28 +25,3 @@ Most competencies will require you to present one or more samples of your work d
 - A short description (1–2 paragraphs) of how the sample demonstrates mastery of the given development competency. This description is competency-specific, guided by a set of questions you should answer in your description. Each question should be addressed in a few (2–3 sentences) in your description.
 
 Competencies can be viewed here: <https://osera.cs.grinnell.edu/csc324/portfolios/>
-
-
-Competencies:
-
-Things I will need to write up
-needfinding
-ideation
-prototypibng
-
-Self learning - do more development so I can get a better sense of bug finding
-Mention hitbox collisions
-
-
-Things I will need to work on:
-Testing
-Architecture
-Move playerscript? to the characterbody2d thing? So that when we add other scripts that handle player HP for example, that can be in a separate script
-
-Use of nodes as components -> pay attention to how different nodes/componenets are used in regards of reusability and extensibility
-
-Abstraction: instead of hardcoding everything like hardcoding different monster, have a general notion of a monster or enemy and build an infrastructure different monsters off of that
---> ECS or Inheritence
-Enemy behavior, battle systems, effects people can do during game, items that are usable / equipment, abilities
-the above could be hardcoded, but make a system that makes it easy to author new instances of them
-Think about modularity (FOCUS ON SECOND SPRINT)
