@@ -1,0 +1,11 @@
+{{- /* Resolve images from the page bundle or the global assets/ folder so they get published; otherwise use the path as written. */ -}}
+{{- $u := urls.Parse .Destination -}}
+{{- $src := .Destination -}}
+{{- if not $u.IsAbs -}}
+  {{- with or (.PageInner.Resources.Get $u.Path) (resources.Get $u.Path) -}}
+    {{- $src = .RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+<img src="{{ $src | safeURL }}" alt="{{ .PlainText }}"
+  {{- with .Title }} title="{{ . }}"{{ end }} style="max-width: 100%; height: auto;">
+{{- /* chomp trailing newline */ -}}
