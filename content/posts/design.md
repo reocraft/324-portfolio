@@ -60,4 +60,10 @@ weight = 4
   - What alternative designs did you consider (describe at least one) and why did the current design prevail, appealing to the principles of interaction design?
 - **Accessible design:** Identify a portion of the user interface that you designed.
   - How does your design adhere to one or more of the principles of accessible design?
+
+  I have worked on being able to remap keybinds in the game, which adheres to mobility accessibility. I not only gave the player an option to change the keybind, but I even added support for primary and secondary keybinds, so there can be multiple keys associated with one action, so that it can easily cater multiple users with different motor abilities who want to play the same game without having to switch key binds every single time.
+
   - How did you use validation tools (if at all) to ensure that your design was accessible?
+  
+  Validation tools were not used to verify that the design was accessible. However, remapping keybinds, as well as giving users the option to have secondary keybinds is a standard accessibility feature that is implemented in many modern games. This article further explains the importance of being able to remap keys. https://gaming.devignlb.com/news/input-accessibility-goes-beyond-remapping
+  
