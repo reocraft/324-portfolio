@@ -29,12 +29,24 @@ weight = 3
 
     I don't know if it necessarily saved me in the short run, but running the GUT test found that my loot generator had a bug when running in a certain setting. Currently, I have two settings, where an item that we own can be dropped or it cannot be dropped. I have it set so that the item that the player already owns cannot be dropped, so it was working just fine. However, when I ran tests for when the item that the player owns can be dropped, it caused errors. So, if I ever needed to implement the other setting down the line, I would have faced hiccups that were prevented thanks to the GUT tests. More about this issue can be found in the bug report here: https://github.com/grinnell-csc324-fall-2026/game/issues/90
 
-    
+
 
 ### Advanced Competencies
 
 - **Testing technologies:** Identify a portion of your test suite that utilizes advanced testing tools or techniques.
   - What advanced testing tool or technology did you employ in your code?
+
+  The testing tool I used for advanced testing is called GdUnit4. This is a more advanced testing library that can be used for the Godot game engine and GdScript, and a test that can be done that goes beyond unit testing is the fuzz test, or fuzzing. In fuzzing, each test is ran hundreds or thousands of times with random inputs. Instead of a unit test which has an expected value which is compared to the actual value, fuzzing checks for a rule which has to be true regardless of the input given. I had a good conceptual understanding of how Fuzz testing works, but less so in the implementation side using GdUnit4, so Opus 5.5 was used to assist the implementation of the fuzz tests written in INSERT REPO FOR THE CODE HERE.
+
   - What did this tool/technology validate in your program?
+
+  I ran the fuzz tests on the loot generator that I created because this is somewhat of a complicated system which would require testing to make sure there aren't bugs that might be hard to spot. Certain rules that must hold at all times regardless of the input was put to the test.
+  For example, a rule that can be tested for my loot generator is that the loot generator should not spawn any items when the player already owns all the set of items that can be spawned from that loot generator. Another test is that currently, our loot generator always spawns 0 or 1 item, and the item is never the item that the player already owns. These rules that must always hold is checked to make sure that they are never violated.
+
   - How effective was it in this task?
+
+  I think this was definitely helpful, as running fuzz tests a few thousands times is a lot easier than playing the game and recreating a specific scenario the same number of times. We already had some bugs that were caught in the unit tests, and fuzzing was implemented after all of those had been solved, so our fuzz tests didn't catch any bugs, but this definitely gave me more confidence that this is in a usable state, opposed to when I just had unit tests, since unit tests can cover only so much.
+
   - In what contexts did you envision yourself utilizing this tool/technology in the future?
+
+  I definitely like the idea of having a rule that must hold true at all times, since that kind of reminds me of loop invariants that we used in CSC-301 to do proofs. Using these properties that must hold true to "prove" that something does the intended behavior shares resemblence with mathematical proofs, which are very clean and elegant.
