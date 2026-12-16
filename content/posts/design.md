@@ -63,7 +63,11 @@ weight = 4
 
   I have worked on being able to remap keybinds in the game, which adheres to mobility accessibility. I not only gave the player an option to change the keybind, but I even added support for primary and secondary keybinds, so there can be multiple keys associated with one action, so that it can easily cater multiple users with different motor abilities who want to play the same game without having to switch key binds every single time.
 
+  The other thing I implemented adheres to visual accessibility and mobility accessibility. Before this change, it was very hard to know what keys you could press to do certain actions in the game without going to the settings and checking the keybinds manually. However, I now made it so the player can see the main keybinds on screen, and when the user presses that key, it highlights that key so the user can clearly see what the pressed. This helps in a visual sense where there is a visual indicator on the screen which navigates the user, but also, it makes the keybinds very clear, since it may be difficult for some players to remember all of the main keybinds if they play from time to time.
+
   - How did you use validation tools (if at all) to ensure that your design was accessible?
   
   Validation tools were not used to verify that the design was accessible. However, remapping keybinds, as well as giving users the option to have secondary keybinds is a standard accessibility feature that is implemented in many modern games. This article further explains the importance of being able to remap keys. https://gaming.devignlb.com/news/input-accessibility-goes-beyond-remapping
-  
+
+  For the visual indicator for the key binds, I have conducted a user-ran test, where all possible keys were pressed, including both primary and secondary keybinds and verified that the keys were highlighted. Also, when the keybinds were changed through the settings, the changes were indeed reflected in the visual indicator, showing the new keybinds.
+
